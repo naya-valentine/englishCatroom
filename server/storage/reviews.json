@@ -1,1 +1,19 @@
-[]
+[
+    {
+        "reviewName":"Present Tense",
+        "reviewId":"R1",
+        "material":
+        [
+            {
+                "header":"Function",
+                "bodyEng":"To state facts, habits, and schedules.",
+                "bodyInd":"Untuk menyatakan fakta, kebiasaan, dan jadwal."
+            },
+            {
+                "header":"Formula",
+                "bodyEng":"Subject + to be / verb + complement",
+                "bodyInd":"Subjek + kata kerja + komplementer"
+            }
+        ]
+    }
+]

@@ -1,13 +1,14 @@
 [
     {
         "quizName":"Present Tense",
-        "quizId":"A1",
+        "quizId":"Q1",
         "level":1,
         "questions":[
             {
                 "question":"She __ my mother",
                 "answers": ["is", "are", "am", "really"],
-                "correctIndex": 0
+                "correctIndex": 0,
+                "reason": "Remember the rule: (she, he, it) all use 'is'"
             }
         ]
     }

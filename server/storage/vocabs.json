@@ -1,1 +1,28 @@
-[]
+[
+    {
+        "vocabName":"Occupation",
+        "vocabId":"V1",
+        "list": [
+            {
+                "eng":"Doctor",
+                "ind":"Dokter"
+            },
+            {
+                "eng":"Police",
+                "ind":"Polisi"
+            },
+            {
+                "eng":"Teacher",
+                "ind":"Guru"
+            },
+            {
+                "eng":"Businessman",
+                "ind":"Wirausahawan"
+            },
+            {
+                "eng":"Nurse",
+                "ind":"Suster"
+            }
+        ]
+    }
+]
