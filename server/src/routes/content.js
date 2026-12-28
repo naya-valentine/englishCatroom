@@ -10,16 +10,29 @@ const formatQuizzes = (searchedList) =>{
         quizName:list.quizName,
         level:list.level
     }))
-}   
+}
+
+const formatReviews = (searchedList) => {
+    return searchedList.map((r)=>({
+        reviewId: r.reviewId, 
+        reviewName: r.reviewName
+    }))
+}
+
+const formatVocabs = (searchedList) => {
+    return searchedList.map((v)=>({
+        vocabId: v.vocabId, 
+        vocabName: v.vocabName
+    }))
+}
 
 const formatQuestions = (selected, questions) => {
-    return questions.map((q)=>({
+    return {
         quizId: selected.quizId,
         quizName: selected.quizName,
         level: selected.level,
-        question: q.question,
-        answers: q.answers
-    }))
+        questions: questions.map((q)=>({question: q.question, answers: q.answers}))
+    }
 }
 const checkQuiz = (answers, correctAnswers, reasons) => {
     let incorrectAnswers = []
@@ -32,7 +45,7 @@ const checkQuiz = (answers, correctAnswers, reasons) => {
             })
         }
     }
-    const score = Number(correctAnswers.length) - Number(incorrectAnswers.length)
+    const score = correctAnswers.length - incorrectAnswers.length
     
     return {score, total: correctAnswers.length,incorrectAnswers}
     
@@ -45,9 +58,6 @@ router.get('/quizzes', async (req, res)=>{
     }
     const search = typeof rawSearch === 'string' ? rawSearch.trim() : ''
     const searchedList = await listQuizzes(search)
-    if (!searchedList) {
-        return res.status(404).json({error: 'Quiz not found'})
-    }
     const finalList = formatQuizzes(searchedList)
     return res.status(200).json(finalList)
 })
@@ -59,7 +69,7 @@ router.get('/quizzes/:quizId', async (req, res)=>{
     }
     const questions = selected.questions
     if (!Array.isArray(questions)) {
-        return res.status(404).json({error: 'Questions unavailable'})
+        return res.status(500).json({error: 'Questions unavailable'})
     }
     const finalQuiz = formatQuestions(selected, questions)
     return res.status(200).json(finalQuiz)
@@ -82,7 +92,7 @@ router.post('/quizzes/:quizId/check', async(req, res)=>{
     }
     let correctAnswers = []
     questions.forEach((q)=>(correctAnswers.push(q.correctIndex)))
-    if (answers.length !== correctAnswers.length || !answers.every((a, i)=>Number.isInteger(a) && a>=0 && a<=3)) {
+    if (answers.length !== correctAnswers.length || !answers.every((a, i)=>Number.isInteger(a) && a>=0 && a<questions[i].answers.length)) {
         return res.status(400).json({error: 'Invalid answers'})
     }
 
@@ -99,12 +109,9 @@ router.get('/reviews', async (req, res)=>{
         return res.status(400).json({error: 'Invalid input'})
     }
     const search = typeof rawSearch === 'string' ? rawSearch.trim() : ''
-    const finalList = await listReviews(search)
-    if (!finalList) {
-        return res.status(404).json({error: 'Review not found'})
-    }
+    const searchedList = await listReviews(search)
+    const finalList = formatReviews(searchedList)
     return res.status(200).json(finalList)
-
 })
 router.get('/reviews/:reviewId', async (req, res)=>{
     const reviewId = req.params.reviewId
@@ -121,10 +128,8 @@ router.get('/vocabs', async (req, res)=>{
         return res.status(400).json({error: 'Invalid input'})
     }
     const search = typeof rawSearch === 'string' ? rawSearch.trim() : ''
-    const finalList = await listVocabs(search)
-    if (!finalList) {
-        return res.status(404).json({error: 'Vocab not found'})
-    }
+    const searchedList = await listVocabs(search)
+    const finalList = formatVocabs(searchedList)
     return res.status(200).json(finalList)
 })
 router.get('/vocabs/:vocabId', async (req, res)=>{
