@@ -9,6 +9,18 @@
                 "answers": ["is", "are", "am", "really"],
                 "correctIndex": 0,
                 "reason": "Remember the rule: (she, he, it) all use 'is'"
+            },
+            {
+                "question":"He __ my father",
+                "answers": ["is", "are", "am", "really"],
+                "correctIndex": 0,
+                "reason": "Remember the rule: (she, he, it) all use 'is'"
+            },
+            {
+                "question":"They __ my siblings",
+                "answers": ["is", "are", "am", "really"],
+                "correctIndex": 1,
+                "reason": "Remember the rule: (they, we) all use 'are'"
             }
         ]
     }
