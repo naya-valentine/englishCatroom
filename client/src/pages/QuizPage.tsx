@@ -15,6 +15,7 @@ type QuizItem = {
 
 export function Quiz() {
     const [quizzes, setQuizzes] = useState<QuizItem[]>([])
+    const [error, setError] = useState<string | null>(null)
     const navigate = useNavigate()
     const [state, formAction, isPending] = useActionState(
         async (_prev: FormState, formData: FormData): Promise<FormState> => {
@@ -28,35 +29,41 @@ export function Quiz() {
             return {error: null}
         }, {error: null}
     )
-    function handleClick(quizId: string) {
-        navigate(`/quizzes/${quizId}`)
-    }
+    
     useEffect(()=>{
-        async function loadQuiz() {
+        let active = true
+        async function loadQuizzes() {
             try {
                 const res = await fetch('/api/quizzes?search=')
                 if(!res.ok) {
-                    return {error: 'Cannot load quizzes'}
+                    setError('Cannot load quizzes')
+                    return
                 }
                 const data = await res.json()
-                setQuizzes(data)
-                return {error: null}
+                if (active) setQuizzes(data)
             } catch (err) {
-                return {error: 'Cannot load quizzes'}
+                setError('Cannot load quizzes')
+                return
             }
             
         }
-        loadQuiz()
+        loadQuizzes()
+        return ()=> {
+            active = false
+        }
         
     }, [])
+
+    function handleClick(quizId: string) {
+        navigate(`/quizzes/${quizId}`)
+    }
     
     return(
         <>
             <h1>Quiz</h1>
             <form action={formAction}>
                 <label htmlFor='searchBar'>Find your quiz!</label>
-                    <input name='searchBar' id='searchBar' type='text' placeholder='Keyword'></input>
-                
+                <input name='searchBar' id='searchBar' type='text' placeholder='Keyword'></input>
                 <button disabled={isPending} type='submit'>Search</button>
             </form>
             <ul>
@@ -69,6 +76,8 @@ export function Quiz() {
                 ))}
             </ul>
             {state.error&&<p>{state.error}</p>}
+            {error && <p>{error}</p>}
+            {quizzes.length === 0 && <p>No quiz found</p>}
             
         </>
     )
@@ -107,6 +116,7 @@ export function QuizDetail() {
     const { quizId } = useParams()
 
     useEffect(()=>{
+        let active = true
         async function loadQuizDetail () {
             if (!quizId) return
             setError(null)
@@ -116,15 +126,21 @@ export function QuizDetail() {
                     return setError('Cannot load questions')
                 }
                 const data = await res.json()
-                setQuiz(data)
-                setFinish(data.questions.length <= 1)
+                if (active) {
+                    setQuiz(data)
+                    setFinish(data.questions.length <= 1)
+                }
             } catch (err) {
                 return setError('Unable to fetch questions')
             } finally {
                 setLoading(false)
             } 
         }
-        if (quizId) {loadQuizDetail()}
+        loadQuizDetail()
+
+        return ()=>{
+            active = false
+        }
     }, [quizId])
 
     if(loading || !quiz) return <p>Loading...</p>

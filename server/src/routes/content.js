@@ -119,7 +119,9 @@ router.get('/reviews/:reviewId', async (req, res)=>{
     if (!selected) {
         return res.status(404).json({error: 'Review not found'})
     }
+    console.log('server ok')
     return res.status(200).json(selected)
+    
 })
 
 router.get('/vocabs', async (req, res)=>{
