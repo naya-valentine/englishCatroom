@@ -1,7 +1,10 @@
+import Menu from './Menu'
 export default function Header() {
     return(
         <>
-            <button id='menu-btn'></button>
+            <div>
+                <Menu />
+            </div>
         </>
     )
 }
