@@ -2,6 +2,21 @@
 
 @layer base{
   body {
-    @apply bg-white;
+    @apply bg-white min-h-screen;
+  }
+  :root {
+    --pink: #FF6374;
+    --med-pink: #f14b64;
+    --dar-pink: #e13241;
+    --yellow: #FFCC42;
+    --blue: #5AA6F5;
+    --med-gray: #E5E7EB;
+    --lig-gray: #f3f4f6;
+  }
+  p {
+    font-size: 1.25rem
+  }
+  i {
+    font-size: 1.25rem
   }
 }
